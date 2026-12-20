@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Questions Hub</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2339358f'/%3E%3Ctext x='16' y='21' font-size='16' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="#home" class="logo">
+                <span class="logo-icon">Q</span>
+                <span>Interview Questions Hub</span>
+            </a>
+
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+                &#9776;
+            </button>
+
+            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#questions">Questions</a>
+                <a href="#companies">Companies</a>
+                <a href="#quiz">Quiz</a>
+                <a href="#pdfs">PDF Notes</a>
+                <a href="#upload">Share Q&amp;A</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <!-- Auth button / logged-in student chip -->
+            <div class="header-auth">
+                <button type="button" id="open-login-btn" class="btn btn-header">Login</button>
+                <div id="user-chip" class="user-chip" hidden>
+                    <span id="user-avatar" class="user-avatar" aria-hidden="true">S</span>
+                    <span id="user-chip-name" class="user-chip-name">Student</span>
+                    <button type="button" id="logout-btn" class="btn btn-header-ghost btn-xs">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Global welcome banner -->
+        <div id="welcome-banner-wrap" class="container welcome-banner-wrap" hidden>
+            <div id="welcome-banner" class="welcome-banner" role="status">
+                <span>Welcome! Choose a section from the menu above to get started.</span>
+                <button type="button" id="close-welcome" class="close-btn" aria-label="Close message">&times;</button>
+            </div>
+        </div>
+
+        <!-- 1. Home Section -->
+        <section id="home" class="hero page-section">
+            <div class="container hero-content">
+                <h1>Interview Questions Hub</h1>
+                <p class="hero-text">
+                    Technical Q&amp;As, company prep, quizzes, and shared notes.
+                </p>
+
+                <div class="hero-buttons">
+                    <button type="button" class="btn btn-primary" onclick="showWelcome()">Open Dashboard</button>
+                    <button type="button" id="hero-login-btn" class="btn btn-secondary">Login</button>
+                    <a href="#quiz" class="btn btn-outline-hero">Start Quiz</a>
+                </div>
+
+                <!-- Global Search -->
+                <form id="global-search-form" class="global-search" role="search">
+                    <input type="search" id="global-search-input" class="input-field" placeholder="Search questions, companies, or topics..." aria-label="Global search">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+                <div id="global-search-results" class="global-search-results" hidden>
+                    <div class="global-search-header">
+                        <strong id="global-search-title">Search Results</strong>
+                        <button type="button" id="clear-global-search" class="btn btn-outline btn-sm">Clear</button>
+                    </div>
+                    <div id="global-search-list" class="card-grid"></div>
+                </div>
+
+                <!-- Section Cards -->
+                <div class="section-shortcuts" aria-label="Sections">
+                    <a href="#dashboard" class="shortcut-card shortcut-indigo">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        </span>
+                        <strong>Dashboard</strong>
+                        <span>Progress &amp; scores</span>
+                    </a>
+                    <a href="#questions" class="shortcut-card shortcut-teal">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </span>
+                        <strong>Technical Q&amp;As</strong>
+                        <span>40 core questions</span>
+                    </a>
+                    <a href="#companies" class="shortcut-card shortcut-amber">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                        </span>
+                        <strong>Companies</strong>
+                        <span>TCS, Infosys, Wipro</span>
+                    </a>
+                    <a href="#quiz" class="shortcut-card shortcut-purple">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </span>
+                        <strong>Quiz</strong>
+                        <span>30 MCQs, 8 topics</span>
+                    </a>
+                    <a href="#pdfs" class="shortcut-card shortcut-rose">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </span>
+                        <strong>PDF Notes</strong>
+                        <span>Upload &amp; download</span>
+                    </a>
+                    <a href="#upload" class="shortcut-card shortcut-green">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </span>
+                        <strong>Share Q&amp;A</strong>
+                        <span>Community board</span>
+                    </a>
+                    <a href="#about" class="shortcut-card shortcut-slate">
+                        <span class="shortcut-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        </span>
+                        <strong>About</strong>
+                        <span>Overview</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Student Dashboard -->
+        <section id="dashboard" class="section section-dashboard page-section">
+            <div class="container">
+                <div class="dashboard-top">
+                    <div>
+                        <h2 id="dashboard-greeting">Dashboard</h2>
+                        <p id="dashboard-subtitle" class="dashboard-subtitle">
+                            Sign in to sync your progress across devices.
+                        </p>
+                    </div>
+                    <div class="dashboard-top-actions">
+                        <button type="button" id="dash-login-cta" class="btn btn-primary btn-sm">Login / Register</button>
+                        <button type="button" id="reset-progress-btn" class="btn btn-outline btn-sm">Reset Progress</button>
+                    </div>
+                </div>
+
+                <!-- KPI Stat Cards -->
+                <div class="stats-row">
+                    <div class="stat-box stat-indigo">
+                        <span class="stat-label">Technical Q&amp;As</span>
+                        <strong id="stat-tech">0</strong>
+                        <span class="stat-sub">C, Python, Java, DBMS</span>
+                    </div>
+                    <div class="stat-box stat-amber">
+                        <span class="stat-label">Company Q&amp;As</span>
+                        <strong id="stat-company">0</strong>
+                        <span class="stat-sub">5 top recruiters</span>
+                    </div>
+                    <div class="stat-box stat-green">
+                        <span class="stat-label">Revised So Far</span>
+                        <strong id="stat-revised">0 / 0</strong>
+                        <span id="stat-revised-pct" class="stat-sub">0% complete</span>
+                    </div>
+                    <div class="stat-box stat-purple">
+                        <span class="stat-label">Best Quiz Score</span>
+                        <strong id="stat-best-quiz">-</strong>
+                        <span id="stat-quiz-attempts" class="stat-sub">0 attempts</span>
+                    </div>
+                    <div class="stat-box stat-teal">
+                        <span class="stat-label">PDF Study Notes</span>
+                        <strong id="stat-pdfs">0</strong>
+                        <span id="stat-pdfs-sub" class="stat-sub">Shared across devices</span>
+                    </div>
+                    <div class="stat-box stat-rose">
+                        <span class="stat-label">Shared Questions</span>
+                        <strong id="stat-uploaded">0</strong>
+                        <span class="stat-sub">Student contributions</span>
+                    </div>
+                </div>
+
+                <!-- Progress & Quick Actions Grid -->
+                <div class="dashboard-panels">
+                    <div class="dash-panel">
+                        <h3>Progress</h3>
+                        <p class="dash-panel-desc">Mark questions revised to track completion.</p>
+
+                        <div class="progress-list">
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>C Programming</span>
+                                    <span id="prog-text-c">0 / 0</span>
+                                </div>
+                                <div class="progress-track"><div id="prog-bar-c" class="progress-fill fill-indigo"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>Python</span>
+                                    <span id="prog-text-py">0 / 0</span>
+                                </div>
+                                <div class="progress-track"><div id="prog-bar-py" class="progress-fill fill-green"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>Java</span>
+                                    <span id="prog-text-java">0 / 0</span>
+                                </div>
+                                <div class="progress-track"><div id="prog-bar-java" class="progress-fill fill-amber"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>DBMS</span>
+                                    <span id="prog-text-dbms">0 / 0</span>
+                                </div>
+                                <div class="progress-track"><div id="prog-bar-dbms" class="progress-fill fill-teal"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>Company-Wise Q&amp;As</span>
+                                    <span id="prog-text-company">0 / 0</span>
+                                </div>
+                                <div class="progress-track"><div id="prog-bar-company" class="progress-fill fill-purple"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-panel">
+                        <h3>Quick Actions</h3>
+                        <p class="dash-panel-desc">Jump to any section.</p>
+
+                        <div class="quick-actions-grid">
+                            <a href="#questions" class="quick-action">
+                                <span class="qa-icon">Q</span>
+                                <div>
+                                    <strong>Technical Q&amp;As</strong>
+                                    <span>40 core questions</span>
+                                </div>
+                            </a>
+                            <a href="#companies" class="quick-action">
+                                <span class="qa-icon">C</span>
+                                <div>
+                                    <strong>Companies</strong>
+                                    <span>TCS, Infosys, Wipro</span>
+                                </div>
+                            </a>
+                            <a href="#quiz" class="quick-action">
+                                <span class="qa-icon">%</span>
+                                <div>
+                                    <strong>Engineering Quiz</strong>
+                                    <span>30 MCQs, 8 topics</span>
+                                </div>
+                            </a>
+                            <a href="#pdfs" class="quick-action">
+                                <span class="qa-icon">PDF</span>
+                                <div>
+                                    <strong>PDF Notes</strong>
+                                    <span>Upload &amp; download</span>
+                                </div>
+                            </a>
+                            <a href="#upload" class="quick-action">
+                                <span class="qa-icon">+</span>
+                                <div>
+                                    <strong>Share Q&amp;A</strong>
+                                    <span>Post a question</span>
+                                </div>
+                            </a>
+                            <button type="button" id="qa-login-btn" class="quick-action quick-action-btn">
+                                <span class="qa-icon">ID</span>
+                                <div>
+                                    <strong id="qa-login-title">Profile</strong>
+                                    <span id="qa-login-desc">Sign in to sync</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Technical Questions Section (C, Python, Java, DBMS) -->
+        <section id="questions" class="section page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Technical Questions</h2>
+                    <p>C, Python, Java, and DBMS.</p>
+                </div>
+
+                <div class="controls-bar">
+                    <input type="search" id="tech-search" class="input-field" placeholder="Search technical questions or keywords..." aria-label="Search technical questions">
+                    <button type="button" id="toggle-all-btn" class="btn btn-outline btn-sm">Show All Answers</button>
+                </div>
+
+                <div class="filter-tabs" id="topic-tabs" role="tablist" aria-label="Filter by subject">
+                    <button type="button" class="tab-btn active" data-topic="All">All (40)</button>
+                    <button type="button" class="tab-btn" data-topic="C Programming">C Programming (10)</button>
+                    <button type="button" class="tab-btn" data-topic="Python">Python (10)</button>
+                    <button type="button" class="tab-btn" data-topic="Java">Java (10)</button>
+                    <button type="button" class="tab-btn" data-topic="DBMS">DBMS (10)</button>
+                </div>
+
+                <p id="tech-count" class="results-text"></p>
+
+                <div id="tech-grid" class="card-grid"></div>
+                <p id="tech-empty" class="empty-msg" hidden>No matching questions found. Try another keyword or subject.</p>
+            </div>
+        </section>
+
+        <!-- 4. Company-Wise Interview Questions Section -->
+        <section id="companies" class="section section-alt page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Company Questions</h2>
+                    <p>Technical and HR questions by recruiter.</p>
+                </div>
+
+                <div class="controls-bar">
+                    <input type="search" id="company-search" class="input-field" placeholder="Search company questions (e.g. SQL, HR, STAR)..." aria-label="Search company questions">
+                    <select id="company-type-filter" class="input-field select-compact" aria-label="Filter by round type">
+                        <option value="All">All Rounds</option>
+                        <option value="Technical">Technical</option>
+                        <option value="HR">HR</option>
+                    </select>
+                </div>
+
+                <div class="filter-tabs" id="company-tabs" role="tablist" aria-label="Filter by company">
+                    <button type="button" class="tab-btn active" data-company="All">All Companies</button>
+                    <button type="button" class="tab-btn" data-company="TCS">TCS</button>
+                    <button type="button" class="tab-btn" data-company="Infosys">Infosys</button>
+                    <button type="button" class="tab-btn" data-company="Wipro">Wipro</button>
+                    <button type="button" class="tab-btn" data-company="Accenture">Accenture</button>
+                    <button type="button" class="tab-btn" data-company="Cognizant">Cognizant</button>
+                </div>
+
+                <p id="company-count" class="results-text"></p>
+                <div id="company-grid" class="card-grid"></div>
+                <p id="company-empty" class="empty-msg" hidden>No matching company questions found. Try a different filter or keyword.</p>
+            </div>
+        </section>
+
+        <!-- 5. Engineering Students Quiz (30 MCQs across 8 Categories) -->
+        <section id="quiz" class="section page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Engineering Quiz</h2>
+                    <p>30 MCQs across 8 subjects with instant explanations.</p>
+                </div>
+
+                <div class="filter-tabs" id="quiz-topic-tabs" role="tablist" aria-label="Filter quiz by category">
+                    <button type="button" class="tab-btn active" data-quiz-topic="All">All Categories (30)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="C Programming">C Programming (4)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="Python Programming">Python (4)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="Java Programming">Java (4)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="DBMS">DBMS (4)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="Computer Networks">Networks (4)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="Digital Electronics">Digital Electronics (4)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="Engineering Mathematics">Engg. Maths (3)</button>
+                    <button type="button" class="tab-btn" data-quiz-topic="Logical Reasoning">Logical Reasoning (3)</button>
+                </div>
+
+                <div class="quiz-box">
+                    <div class="quiz-header">
+                        <div class="badge-group">
+                            <span id="quiz-progress" class="badge badge-indigo">Question 1 of 30</span>
+                            <span id="quiz-category" class="badge badge-teal">C Programming</span>
+                        </div>
+                        <div class="quiz-score-group">
+                            <span id="quiz-answered-pill" class="badge badge-tag">Answered: 0 / 30</span>
+                            <span id="quiz-score" class="score-pill">Score: 0 / 30</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-track" aria-label="Quiz progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+                        <div id="quiz-progress-bar" class="quiz-track-fill"></div>
+                    </div>
+
+                    <div id="quiz-active">
+                        <h3 id="quiz-question" class="quiz-question">Loading question...</h3>
+                        <div id="quiz-options" class="quiz-options"></div>
+                        <p id="result" class="quiz-result" role="status" aria-live="polite"></p>
+                        <div id="quiz-explanation" class="quiz-explanation" hidden>
+                            <strong>Explanation:</strong>
+                            <span id="quiz-explanation-text"></span>
+                        </div>
+                        <div class="quiz-actions">
+                            <div class="quiz-nav-group">
+                                <button type="button" id="prev-quiz-btn" class="btn btn-outline btn-sm" disabled>&larr; Previous Question</button>
+                                <button type="button" id="next-quiz-btn" class="btn btn-primary btn-sm">Next Question &rarr;</button>
+                            </div>
+                            <button type="button" id="restart-quiz-inline-btn" class="btn btn-danger-outline btn-sm">Restart Quiz</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-summary" class="quiz-summary" hidden>
+                        <h3>Quiz Completed!</h3>
+                        <p id="summary-score" class="summary-score"></p>
+                        <p id="summary-message" class="summary-message"></p>
+                        <div class="summary-stats">
+                            <div class="summary-stat summary-stat-correct">
+                                <strong id="summary-correct">0</strong>
+                                <span>Correct</span>
+                            </div>
+                            <div class="summary-stat summary-stat-wrong">
+                                <strong id="summary-wrong">0</strong>
+                                <span>Incorrect</span>
+                            </div>
+                            <div class="summary-stat summary-stat-skipped">
+                                <strong id="summary-skipped">0</strong>
+                                <span>Unanswered</span>
+                            </div>
+                        </div>
+                        <button type="button" id="restart-quiz-btn" class="btn btn-primary">Restart Quiz</button>
+
+                        <div class="quiz-review-wrap">
+                            <h4>Answer &amp; Explanation Review</h4>
+                            <div id="quiz-review-list" class="quiz-review-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PDF Notes Upload Section -->
+        <section id="pdfs" class="section section-alt page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>PDF Notes</h2>
+                    <p>Upload and download study PDFs (max 10 MB).</p>
+                </div>
+
+                <div class="upload-layout">
+                    <form id="pdf-form" class="upload-form">
+                        <h3>Upload a PDF</h3>
+
+                        <div class="form-group">
+                            <label for="pdf-title">Document Title</label>
+                            <input type="text" id="pdf-title" class="input-field" placeholder="e.g. C Programming Revision Notes" required maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pdf-subject">Subject / Tag</label>
+                            <select id="pdf-subject" class="input-field" required>
+                                <option value="C Programming">C Programming</option>
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="DBMS">DBMS</option>
+                                <option value="Aptitude">Aptitude</option>
+                                <option value="Resume / HR">Resume / HR</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pdf-uploader">Uploaded By</label>
+                            <input type="text" id="pdf-uploader" class="input-field" placeholder="e.g. Aarav" required maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pdf-file">Choose PDF File</label>
+                            <label for="pdf-file" id="pdf-dropzone" class="pdf-dropzone">
+                                <span class="pdf-drop-icon">PDF</span>
+                                <span id="pdf-drop-text">Click to browse or drag &amp; drop a <strong>.pdf</strong> file here</span>
+                                <span id="pdf-file-name" class="pdf-selected-name" hidden></span>
+                            </label>
+                            <input type="file" id="pdf-file" accept=".pdf,application/pdf" class="sr-only" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Save PDF Note</button>
+                        <p id="pdf-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="uploaded-list-wrap">
+                        <div class="uploaded-header">
+                            <h3>Saved PDF Notes</h3>
+                            <button type="button" id="clear-pdfs-btn" class="btn btn-danger-outline btn-sm" hidden>Clear All</button>
+                        </div>
+                        <div id="pdf-list" class="pdf-list"></div>
+                        <p id="pdf-empty" class="empty-box">No PDFs uploaded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Student Question Sharing System -->
+        <section id="upload" class="section page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Share Q&amp;A</h2>
+                    <p>Post interview questions and upvote helpful answers.</p>
+                </div>
+
+                <div class="upload-layout">
+                    <form id="upload-form" class="upload-form">
+                        <h3>Share a Question</h3>
+
+                        <div class="form-group">
+                            <label for="student-name">Your Name</label>
+                            <input type="text" id="student-name" class="input-field" placeholder="e.g. Aarav" required maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="upload-category">Category</label>
+                            <select id="upload-category" class="input-field" required>
+                                <option value="C Programming">C Programming</option>
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="DBMS">DBMS</option>
+                                <option value="Company / HR">Company / HR</option>
+                                <option value="Aptitude">Aptitude</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="upload-question">Question</label>
+                            <input type="text" id="upload-question" class="input-field" placeholder="e.g. What is a loop in C?" required maxlength="200">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="upload-answer">Answer</label>
+                            <textarea id="upload-answer" class="input-field" rows="3" placeholder="Write a simple, clear answer..." required maxlength="600"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Share Question</button>
+                        <p id="upload-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="uploaded-list-wrap">
+                        <div class="uploaded-header">
+                            <h3>Community Questions</h3>
+                            <button type="button" id="clear-uploads-btn" class="btn btn-danger-outline btn-sm" hidden>Clear All</button>
+                        </div>
+                        <div class="controls-inline">
+                            <input type="search" id="upload-search" class="input-field" placeholder="Search shared questions..." aria-label="Search shared questions">
+                            <select id="upload-sort" class="input-field select-compact" aria-label="Sort shared questions">
+                                <option value="newest">Newest First</option>
+                                <option value="helpful">Most Helpful</option>
+                            </select>
+                        </div>
+                        <div id="uploaded-list" class="uploaded-list"></div>
+                        <p id="upload-empty" class="empty-box">No questions shared yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. About Section -->
+        <section id="about" class="section section-alt page-section">
+            <div class="container about-content">
+                <div class="section-heading">
+                    <h2>About</h2>
+                    <p>A focused platform for interview preparation, quizzes, and shared study notes.</p>
+                </div>
+
+                <div class="about-cards">
+                    <div class="about-card">
+                        <h3>Question Bank</h3>
+                        <p>40 technical and 10 company-wise Q&amp;As with instant search.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Quiz &amp; Progress</h3>
+                        <p>30 MCQs with explanations and synced revision tracking.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Cloud Sync</h3>
+                        <p>Powered by Supabase for shared Q&amp;As and PDF notes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Login / Register Modal -->
+    <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="login-modal-title">Student Portal</h2>
+                <button type="button" id="close-login-modal" class="modal-close" aria-label="Close login dialog">&times;</button>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+                <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="input-field" placeholder="e.g. aarav@college.edu" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="input-field" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login to Dashboard</button>
+                <p id="login-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form" hidden>
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" class="input-field" placeholder="e.g. Aarav Sharma" autocomplete="name" required maxlength="60">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="input-field" placeholder="e.g. aarav@college.edu" autocomplete="email" required maxlength="80">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-branch">Branch</label>
+                        <select id="reg-branch" class="input-field" required>
+                            <option value="CSE">CSE</option>
+                            <option value="ISE">ISE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="AIML">AIML</option>
+                            <option value="ME">Mechanical</option>
+                            <option value="CE">Civil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-sem">Semester</label>
+                        <select id="reg-sem" class="input-field" required>
+                            <option value="1st Sem">1st Sem</option>
+                            <option value="2nd Sem">2nd Sem</option>
+                            <option value="3rd Sem">3rd Sem</option>
+                            <option value="4th Sem">4th Sem</option>
+                            <option value="5th Sem">5th Sem</option>
+                            <option value="6th Sem">6th Sem</option>
+                            <option value="7th Sem">7th Sem</option>
+                            <option value="8th Sem">8th Sem</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Create Password</label>
+                    <input type="password" id="reg-password" class="input-field" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Student Account</button>
+                <p id="register-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <p id="auth-note" class="auth-note">
+                Accounts and progress sync securely via Supabase.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Interview Questions Hub</p>
+            <button type="button" id="back-to-top" class="btn-link">Top &uarr;</button>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.82.0"></script>
+    <script src="script.js"></script>
+</body>
+</html>
